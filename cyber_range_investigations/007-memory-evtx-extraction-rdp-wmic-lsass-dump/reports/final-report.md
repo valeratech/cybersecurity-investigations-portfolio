@@ -4,7 +4,7 @@
 **Case Title:** Memory EVTX Extraction, RDP Intrusion, WMIC Lateral Movement, Recovered LSASS Dump Command  
 **Case ID:** 007-memory-evtx-extraction-rdp-wmic-lsass-dump  
 **Documentation Started:** 2026-02-26  
-**Documentation Last Updated:** 2026-09-22  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  

@@ -5,6 +5,10 @@
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
 
+## Investigation Scope
+
+This investigation was conducted as a structured CyberRange question set using the artifacts available within the range. The investigation concluded when the final question was answered. Evidence or analysis outside the scope of those questions was not collected and is not treated as missing or pending investigative work.
+
 ## 1. Evidence Register
 
 | Item | Description | Provenance | Retained in this repository |
@@ -76,8 +80,7 @@ python vol.py -f memory.dmp --profile=Win10x64_17763 kdbgscan
 
 ## 8. Handling Limitations
 
-- The exercise environment is permanently closed; no plugin output beyond the retained
-  notes is recoverable.
+- No plugin output beyond that retained in the notes is part of this record.
 - `pslist`, `filescan` and `dumpfiles` output was not recorded.
 - pstree records an unnamed entry (PID 393216) with a `1970-01-01 00:00:00 UTC+0000` time
   value; its cause is not recoverable from the surviving notes.

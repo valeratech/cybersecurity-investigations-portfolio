@@ -4,7 +4,7 @@
 **Case Title:** OSK Hijack Persistence and Cerber Botnet Activity  
 **Case ID:** 009-osk-hijack-cerber-botnet  
 **Documentation Started:** 2026-04-16  
-**Documentation Last Updated:** 2026-09-26  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** Security Blue Team CyberRange  
@@ -75,7 +75,7 @@ The thirteen questions lead from OSINT on `osk.exe` to the endpoint's Windows ev
 - VirusTotal
 - OSINT, including Microsoft documentation
 
-## 3. Evidence Basis
+## 3. Evidence Collected
 
 The case rests on the analyst's notes for the thirteen questions. For each question they record the question text, the recorded answer, the analyst's notes, and the SPL queries and field statistics where used, together with two screenshots of Splunk field summaries.
 

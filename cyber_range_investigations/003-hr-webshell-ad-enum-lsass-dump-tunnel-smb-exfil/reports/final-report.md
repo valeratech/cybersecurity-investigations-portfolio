@@ -3,7 +3,7 @@
 **Case Title:** HR Webshell → AD Enum → LSASS Dump → Tunnel Pivot → SMB Enumeration  
 **Case ID:** 003-hr-webshell-ad-enum-lsass-dump-tunnel-smb-exfil  
 **Documentation Started:** 2026-01-08  
-**Documentation Last Updated:** 2026-01-18  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -127,6 +127,13 @@ The incident represents a **confirmed intrusion** with authenticated SMB access 
 ## 10. Conclusion
 
 This investigation confirms an intrusion beginning with a web application flaw and reaching authenticated access to internal file shares. The intrusion progressed from compromise of the exposed web application to authenticated access to an internal file share using recovered credentials.
+
+## 11. Evidence Scope and Limitations
+
+The investigation scope and the evidence register are recorded in the
+[Evidence Register](../evidence-metadata/evidence-register.md). Evidence constraints and
+handling limitations are recorded in
+[Evidence Handling and Limitations](../evidence-metadata/evidence-handling-and-limitations.md).
 
 ## Related Documents
 

@@ -1,122 +1,70 @@
-# Investigation Report Template
+<!--
+Template for a case overview (README.md). It follows the README Standard in docs/SCHEMA.md (rules RS-1 to RS-6):
+title format, required section order, question labels, a Status-only Case Status, root index agreement, and the
+canonical Investigation Scope stated once per case (normally in the case's Evidence Inventory document).
+Replace every <placeholder>. Omit a conditional section rather than fill it with placeholder text.
+-->
+# Investigation Report – Case NNN: <Case Title>
 
-**Case Title:**  
-**Case ID:**  
-**Documentation Started:**  
-**Documentation Last Updated:**  
-**Author:**  
+**Document Type:** Case Overview  
+**Case Title:** <Case Title>  
+**Case ID:** <NNN-case-slug>  
+**Documentation Started:** <YYYY-MM-DD>  
+**Documentation Last Updated:** <YYYY-MM-DD>  
+**Author:** <Author>  
+**Time Standard:** UTC  
+**Source Platform:** <CyberDefenders CyberRange | Security Blue Team CyberRange>  
 
+## Case Contents
+
+Link every document in the case, grouped by directory (docs/SCHEMA.md, section 9).
 
 ## 1. Overview
 
 ### Objective
-Describe the purpose of the investigation (e.g., identify initial access vector, analyze malware behavior, trace lateral movement, investigate suspicious network activity, etc.).
+
+What the investigation set out to establish.
 
 ### Scenario Summary
-Provide a brief description of the lab, challenge, or CyberRange environment.  
-Include the source platform (SANS, CyberDefenders, SBT Labs, Cyberanges, self-hosted, etc.).
 
-### Key Focus Areas
-- Memory / Disk / Network Forensics  
-- Threat Hunting  
-- Malware Analysis  
-- Endpoint Investigation  
-- Incident Reconstruction  
-
+The scenario as supplied, marked as range-supplied where it is not observed.
 
 ## 2. Environment & Tools Used
 
 ### Environment Description
-- OS versions  
-- Network segments / topology  
-- Hostnames or identifiers used in the scenario  
 
-### Tools & Frameworks  
-Examples (modify per case):
+Systems, images or log sources examined.
 
-- Volatility / Rekall  
-- Wireshark / TCPdump  
-- Zeek / Suricata / Brim / Zui  
-- Elastic / Splunk / Sysmon  
-- KAPE / Eric Zimmerman tools  
-- PowerShell / Python scripts  
-- MITRE ATT&CK (TTP mapping)  
+### Tools Used
 
+Tools used in the analysis.
 
 ## 3. Evidence Collected
 
-List all evidence sources used in the investigation.
-
-### Evidence Artifacts
-Examples:
-
-- Memory dump (.raw, .vmem)  
-- Disk image (.E01, .dd)  
-- PCAP or packet captures  
-- Zeek logs  
-- Sysmon logs  
-- Windows Event Logs (.evtx)  
-- Registry / Prefetch / AmCache  
-- Browser artifacts  
-- Extracted malware samples (redacted if needed)  
-
-Provide file names/paths if applicable.
-
+The artifacts analysed and their provenance (range-supplied, generated during analysis).
 
 ## 4. Analysis & Findings
 
-Break down your analysis logically. Subsections may include:
+One subsection per finding, in question order where the case has a structured question set. Label a heading
+with the questions whose recorded answers it states: (Q1), (Q1, Q2), (Q5–Q7). State each answer with its
+provenance label: Observed, Range-confirmed, External enrichment or Analyst inference (docs/SCHEMA.md, section 6).
+Where a recorded answer is a credential, write `<REDACTED>` beside its non-secret identifier (for example the
+cookie or account name) and label the heading only where that anchor is present; a question with no answer
+recorded in text carries no label (docs/SCHEMA.md, RS-3).
 
-### 4.1 Initial Indicators  
-Summaries of suspicious activity, alerts, or anomalies that initiated the investigation.
+### 4.1 <Finding> (Q1)
 
-### 4.2 Timeline Reconstruction  
-Document major events in chronological order:
+<Recorded answer and its basis.>
 
-- Authentication events  
-- Process creation  
-- Network connections  
-- Persistence mechanisms  
-- Privilege escalation  
-- Data exfiltration indicators  
+### 4.2 <Finding> (Q2, Q3)
 
-Include timestamps in UTC unless otherwise noted.
+<Recorded answers and their basis.>
 
-### 4.3 Host-Based Analysis  
-Examples:
+## 5. <Conditional section>
 
-- Suspicious processes  
-- Malicious binaries  
-- File system changes  
-- Registry modifications  
-- Persistence mechanisms  
-- Evidence of lateral movement  
+Conditional sections, where the case has content for them: Timeline (UTC); Indicators of Compromise (Defanged);
+MITRE ATT&CK Alignment; Limitations or Evidence Boundary; Reports.
 
-### 4.4 Network Analysis  
-Examples:
+## 6. Case Status
 
-- Command-and-control traffic  
-- Data exfiltration attempts  
-- Internal recon or SMB activity  
-- Anomalous JA3/JARM fingerprints  
-- DNS patterns  
-
-### 4.5 Memory Analysis (if applicable)  
-Examples:
-
-- Malicious processes/modules  
-- Injected threads  
-- Network connections in memory  
-- Credential access artifacts  
-- Malware configuration extraction  
-
-### 4.6 Malware Behavior (if applicable)  
-Examples:
-
-- Execution behavior  
-- Indicators from sandboxing or manual examination  
-- Persistence actions  
-- Payloads or encoded commands  
-- Dropped files  
-
----
+**Status:** Complete

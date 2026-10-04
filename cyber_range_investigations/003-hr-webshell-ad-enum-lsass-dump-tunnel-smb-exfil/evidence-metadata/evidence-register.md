@@ -5,6 +5,10 @@
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
 
+## Investigation Scope
+
+This investigation was conducted as a structured CyberRange question set using the artifacts available within the range. The investigation concluded when the final question was answered. Evidence or analysis outside the scope of those questions was not collected and is not treated as missing or pending investigative work.
+
 ## Purpose
 
 This document records all evidence sources referenced during the investigation, including acquisition context, accessibility constraints, and integrity considerations. It supports transparency, reproducibility, and investigative accountability.

@@ -175,5 +175,5 @@ graded confidence labels.
 
 ## Status
 
-Artifacts of interest are fully documented. The investigation is closed and no
-additional range evidence is available.
+Artifacts of interest are fully documented. The investigation concluded when the
+final question was answered.

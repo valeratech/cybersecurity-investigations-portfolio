@@ -1,10 +1,10 @@
-# Investigation Report
+# Investigation Report – Case 002: Web Upload Abuse → Cobalt Strike C2 → Lateral Movement & Attempted Exfiltration
 
 **Document Type:** Case Overview  
 **Case Title:** Web Upload Abuse → Cobalt Strike C2 → Lateral Movement & Attempted Exfiltration  
 **Case ID:** 002-web-upload-cobalt-strike-lateral-exfiltration  
 **Documentation Started:** 2026-01-08  
-**Documentation Last Updated:** 2026-04-16  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -90,16 +90,104 @@ Detailed acquisition notes, hashes, and usage tracking are maintained in:
 
 Analysis is documented incrementally and supported by detailed case notes and analytical artifacts.
 
-### 4.1 Initial Indicators
+### 4.1 Initial Access via Web Application Upload (Q2)
+
+HTTP traffic analysis identified a POST request to:
+
+`http[:]//www[.]mindtech[.]net/contact[.]php`
+
+The request used `multipart/form-data` to upload a file.
+
+Source: [Findings Summary](analysis/findings-summary.md), Finding 1.
+
+### 4.2 Malicious Payload Delivery (ISO File) (Q3)
+
+The uploaded file was identified as:
+
+- Filename: `Urgent Support.iso`  
+- MIME Type: `application/x-cd-image`  
+
+Source: [Findings Summary](analysis/findings-summary.md), Finding 2.
+
+### 4.3 Execution via LNK and PowerShell (Q4)
+
+The ISO contained a Windows shortcut file (`DOCUMENT.LNK`) with an embedded PowerShell command:
+
+`Set-MpPreference -DisableRealtimeMonitoring 1; D:\ADOBE.exe`
+
+Source: [Findings Summary](analysis/findings-summary.md), Finding 3.
+
+### 4.4 Command-and-Control (C2) Beaconing (Q1, Q5, Q6)
+
+High-frequency HTTP traffic was observed between an internal host and:
+
+`113[.]26[.]232[.]2`
+
+Repeated requests followed a consistent pattern:
+
+- URI: `/en_US/all.js`  
+- Response: `HTTP/1.1 200 OK` with minimal or zero content  
+
+- High-volume external destination identified: `113[.]26[.]232[.]2` over TCP port 80
+
+The network behaviour is consistent with Cobalt Strike Beacon activity.
+
+Sources: [Findings Summary](analysis/findings-summary.md), Finding 4; [Alert Triage – Initial Scope](case-notes/alert-triage-initial-scope.md).
+
+### 4.5 Identification of Compromised Internal Host (Q7)
+
+Outbound C2 communication originated from:
+
+`10[.]0[.]128[.]130`
+
+The internal host `10[.]0[.]128[.]130` is confirmed as the initially compromised endpoint.
+
+Source: [Findings Summary](analysis/findings-summary.md), Finding 5.
+
+### 4.6 Lateral Movement via SMB and RDP (Q8)
+
+Network activity indicates internal communication between hosts using:
+
+- SMB / SMB2 protocols  
+- RDP sessions  
+
+Associated alerts include:
+
+- ET POLICY SMB2 NT Create AndX Request For a DLL File  
+- NETBIOS SMB IPC$ access alerts  
+
+Source: [Findings Summary](analysis/findings-summary.md), Finding 6.
+
+### 4.7 Internal Transfer for Attempted Exfiltration (Q9)
+
+SMB traffic indicates access to the web server directory:
+
+`\\WWW\wwwroot`
+
+Wireshark SMB object evidence showed the compromised endpoint accessing content
+under this path on the web server. The CyberRange confirms that data was
+transferred over SMB to the compromised endpoint for attempted exfiltration.
+
+Source: [Findings Summary](analysis/findings-summary.md), Finding 7.
+
+### 4.8 Final RDP Session Duration (Q10)
+
+The final RDP session duration was approximately 137 seconds.
+
+Source: [Final Report](reports/final-report.md).
+
+### 4.9 Analysis Overview
+
+#### Initial Indicators
 Initial alert triage revealed high-volume outbound HTTP traffic flagged by IDS signatures consistent with Cobalt Strike Beacon activity. Alerts predominantly involved repeated connections to an external destination over TCP port 80, along with additional TCP stream anomalies and SMB-related alerts suggesting potential internal lateral movement.
 
-### 4.2 Timeline Reconstruction
+#### Timeline Reconstruction
 See: [`analysis/timeline-utc.md`](analysis/timeline-utc.md)
 
-### 4.3 Host-Based Analysis
+#### Host-Based Analysis
 Host-based forensic analysis is limited in this scenario due to the absence of disk or memory images. Findings are inferred through network telemetry and protocol-level inspection.
 
-### 4.4 Network Analysis
+#### Network Analysis
 Network analysis focuses on:
 - HTTP-based command-and-control beaconing
 - Malicious file upload via web application POST request
@@ -108,10 +196,10 @@ Network analysis focuses on:
 
 Supporting queries, filters, and packet-level evidence are documented in the `analysis/` directory.
 
-### 4.5 Memory Analysis
+#### Memory Analysis
 Not applicable. No memory artifacts were provided.
 
-### 4.6 Malware Behavior
+#### Malware Behavior
 Malware behavior analysis includes:
 - Delivery via ISO file upload
 - Embedded PowerShell execution
@@ -141,8 +229,8 @@ Confirmed and normalized IOCs are documented in:
   exfiltration but does not establish that data left the network.
 - Exact timestamps were not recovered for every event; see
   [`analysis/timeline-utc.md`](analysis/timeline-utc.md).
-- The original CyberRange and packet capture are no longer accessible, so
-  unresolved details cannot be validated further.
+- The packet capture is not retained in this repository, and unresolved details are not
+  validated beyond the analyst's notes.
 
 ## 8. Optional Future Enhancements
 
@@ -156,4 +244,3 @@ to the original range environment:
 ## 9. Case Status
 
 **Status:** Complete  
-**Confidence Level:** High  

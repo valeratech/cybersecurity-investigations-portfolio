@@ -41,10 +41,10 @@ Documents Sysmon event IDs, filters, and investigative logic used to isolate:
 ## Record Statement
 
 The filter criteria recorded here describe how events were isolated during the
-investigation. The originating CyberRange environment is closed, so they cannot
-be re-applied against the original evidence.
+investigation. The original evidence is not retained in this repository, so they
+cannot be re-applied to it here.
 
 ## Status
 
-Analysis artifacts for Case 004 are complete. The investigation is closed and
-no additional range evidence is available.
+Analysis artifacts for Case 004 are complete. The investigation concluded when
+the final question was answered.

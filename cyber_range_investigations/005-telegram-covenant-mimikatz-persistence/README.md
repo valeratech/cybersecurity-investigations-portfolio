@@ -1,10 +1,10 @@
-# Investigation Report
+# Investigation Report – Case 005: Disk Forensics — Telegram, Covenant, mimikatz masquerade, and persistence artifacts
 
 **Document Type:** Case Overview  
 **Case Title:** Disk Forensics — Telegram, Covenant, mimikatz masquerade, and persistence artifacts  
 **Case ID:** 005-telegram-covenant-mimikatz-persistence  
 **Documentation Started:** 2026-02-18  
-**Documentation Last Updated:** 2026-02-18  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -116,7 +116,7 @@ records an outbound TCP connection to port 80 by `Minecraft.exe` from a path con
 `Telegram Desktop`. The characterization of this as insider activity, and the
 proposition that Telegram performed the download, are range-supplied.
 
-### 4.2 System Footprinting
+### 4.2 System Footprinting (Q1–Q4)
 - Windows build number: 14393  
   - Registry: HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion -> CurrentBuild
 - Hostname: MAGENTA  
@@ -128,7 +128,7 @@ proposition that Telegram performed the download, are range-supplied.
   - Reported as the Registry Explorer Data Interpreter displays it, at the precision
     the tool shows.
 
-### 4.3 Network Context
+### 4.3 Network Context (Q5, Q6)
 - Host IP (DHCP): 10[.]10[.]5[.]113  
   - Registry: HKLM\SYSTEM\ControlSet001\Services\Tcpip\Parameters\Interfaces\{GUID} -> DhcpIPAddress
 - Last gateway MAC: 16-1C-22-77-E5-9C  
@@ -148,7 +148,7 @@ proposition that Telegram performed the download, are range-supplied.
   inspection. It does not establish that HTTP was used or what content traversed the
   connection.
 
-### 4.5 Telegram-Named NTFS Entries
+### 4.5 Telegram-Named NTFS Entries (Q8)
 The surviving NTFS Log Tracker view records three entries under an `EventTime (UTC 0)`
 column:
 
@@ -164,7 +164,7 @@ supplied Sysmon telemetry. The adjacent analyst transcription records LSN 398013
 creation of `Telegram Desktop`; the view records it as creation of `Telegram.exe`. That
 conflict is recorded, not resolved.
 
-### 4.6 Application Usage
+### 4.6 Application Usage (Q9)
 UserAssist records, with timezone/offset unestablished:
 
 | Program | Run count | Last execution | Focus time |
@@ -177,7 +177,7 @@ The same artifact also records `gkape.exe` and `kape.exe` executions at
 incident-behavior findings; the surviving record does not identify the operator or bind
 them to the triage acquisition.
 
-### 4.7 Payload Identification
+### 4.7 Payload Identification (Q10)
 - Suspicious file: Minecraft.exe
 - Hash (SHA-256): b384fd495a751060f890fb785c68ed765d517e26b815c06655924348943ed2a5
 - Identified framework: Covenant
@@ -185,7 +185,7 @@ them to the triage acquisition.
   identification recorded from the returned community data. This is enrichment of a
   file hash, not host telemetry, and is not merged with the network event in 4.4.
 
-### 4.8 Account, Service and Task Artifacts
+### 4.8 Account, Service and Task Artifacts (Q11–Q15)
 - Account created: cpitter
   - Evidence: Security.evtx Event ID 4720 at 2022-11-11 21:23:51 UTC
   - The Event Log Explorer view displays a UTC indicator.
@@ -209,7 +209,7 @@ them to the triage acquisition.
 No surviving artifact shows subsequent use of the `cpitter` account, execution of the
 `cleanup-schedule` service, or execution of the `\spawn` task.
 
-### 4.9 Network Share Artifacts
+### 4.9 Network Share Artifacts (Q16, Q17)
 - Two artifact classes record different things:
   - ShellBags (NTUSER.DAT): remote network location involving host 10[.]10[.]5[.]86
   - LNK analysis (LECmd): the file path `\\10[.]10[.]5[.]86\shared\lansweeper.ps1`

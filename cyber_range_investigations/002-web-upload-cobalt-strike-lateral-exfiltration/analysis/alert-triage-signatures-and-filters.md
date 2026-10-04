@@ -74,7 +74,7 @@ Content-Length: 0
 
 Recorded during initial triage. Outcomes for the items pursued are documented in
 [`findings-summary.md`](findings-summary.md) and the final report; items not
-listed there were not pursued before the range environment became unavailable.
+listed there were not pursued within the exercise.
 
 - Correlate beaconing intervals and session persistence  
 - Identify originating internal host(s) communicating with C2  

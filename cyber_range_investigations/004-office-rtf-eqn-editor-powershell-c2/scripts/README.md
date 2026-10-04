@@ -51,5 +51,5 @@ Records the exact `MFTECmd` command used to extract NTFS `$MFT` data.
 ## Record Statement
 
 The command and query syntax recorded here is preserved from the surviving
-analyst notes. The originating CyberRange environment is closed, so it cannot
-be re-run against the original evidence.
+analyst notes. The original evidence is not retained in this repository, so it
+cannot be re-run against that evidence here.

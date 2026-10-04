@@ -9,7 +9,7 @@
 
 **Status of these queries.** Everything below is a *proposed* investigative query
 written against the artifacts recorded in this case. None of these queries was executed
-against the original environment, which is permanently closed. They are not evidence and
+against the original environment. They are not evidence and
 no result is claimed for any of them.
 
 **Scope:** Queries aligned to observed artifacts (new user, scheduled task, service

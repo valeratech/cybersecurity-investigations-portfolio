@@ -1,10 +1,10 @@
-# 006 – Memory Forensics: WmiPrvSE → PowerShell → Masqueraded LSASS Dump Invocation
+# Investigation Report – Case 006: WmiPrvSE-Spawned PowerShell and a Masqueraded LSASS Dump Invocation
 
 **Document Type:** Case Overview  
 **Case Title:** WmiPrvSE-Spawned PowerShell and a Masqueraded LSASS Dump Invocation  
 **Case ID:** 006-memory-forensics-wmi-powershell-lsass-dump  
 **Documentation Started:** 2026-02-24  
-**Documentation Last Updated:** 2026-09-21  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -112,13 +112,13 @@ Every Volatility timestamp in the surviving notes is rendered by the tool with a
 
 ## 4. Analysis & Findings
 
-### 4.1 Profile Identification
+### 4.1 Profile Identification (Q1, Q2)
 
 Observed: imageinfo lists `Win10x64_17763` first among its suggested profiles, and
 kdbgscan reports `KdCopyDataBlock (V): 0xf8034da8a4d8` with a KDBG header profile
 suggestion of `Win10x64_17763`.
 
-### 4.2 Process Lineage
+### 4.2 Process Lineage (Q3, Q4)
 
 Observed (pstree): `WmiPrvSE.exe` (PID 1944, parent `svchost.exe` PID 884) is the parent
 of `powershell.exe` (PID 5104, created `2023-02-03 13:23:40 UTC`), which is the parent of
@@ -128,7 +128,7 @@ Range-confirmed: the exercise accepted PID 1944 as "the process responsible for 
 malicious activity". The PowerShell command line was not recorded, and the WMI method or
 caller behind PID 5104 is not recorded.
 
-### 4.3 Masqueraded lsass.exe and the Dump Invocation
+### 4.3 Masqueraded lsass.exe and the Dump Invocation (Q5–Q7)
 
 Observed:
 
@@ -148,7 +148,7 @@ of PID 656 (the legitimate LSASS) to a file named `lsass.dmp`.
 The record establishes the invocation only. Whether the dump completed, where `lsass.dmp`
 was written, and whether any credential material was obtained are not established.
 
-### 4.4 Network Connection at Capture
+### 4.4 Network Connection at Capture (Q8, Q9)
 
 Observed (netscan): a TCPv4 entry from `10[.]0[.]128[.]0:63944` to
 `10[.]0[.]128[.]2:4337` in state `ESTABLISHED`. The owner PID field is `-1`; no owning
@@ -157,7 +157,7 @@ process is recorded, and the recorded row carries no creation time.
 Range-confirmed: the exercise identifies `10[.]0[.]128[.]2:4337` as the IP and port used
 for communication and 63944 as the source port of "the malicious session".
 
-### 4.5 svchost.bat — Range Proposition and MFT Record
+### 4.5 svchost.bat — Range Proposition and MFT Record (Q10)
 
 Range-confirmed: the exercise states that the attacker created
 `C:\Windows\System32\svchost.bat` and asks for the IP and port it used.
@@ -190,7 +190,7 @@ them; the surviving record does not.
 
 The TCP connection has no recorded time; it is ESTABLISHED at capture.
 
-## 6. Indicators (Defanged)
+## 6. Indicators of Compromise (Defanged)
 
 | Classification | Indicator | Basis |
 | :--- | :--- | :--- |

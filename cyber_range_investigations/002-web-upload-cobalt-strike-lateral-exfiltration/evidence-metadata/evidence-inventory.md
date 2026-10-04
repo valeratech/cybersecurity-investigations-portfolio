@@ -5,6 +5,10 @@
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
 
+## Investigation Scope
+
+This investigation was conducted as a structured CyberRange question set using the artifacts available within the range. The investigation concluded when the final question was answered. Evidence or analysis outside the scope of those questions was not collected and is not treated as missing or pending investigative work.
+
 ## Evidence Register
 
 | Evidence ID | Description | Source | Format | Hash | Notes |

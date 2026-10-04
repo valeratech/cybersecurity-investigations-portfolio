@@ -4,7 +4,7 @@
 **Case Title:** Disk Forensics — Telegram, Covenant, mimikatz masquerade, and persistence artifacts  
 **Case ID:** 005-telegram-covenant-mimikatz-persistence  
 **Documentation Started:** 2026-02-18  
-**Documentation Last Updated:** 2026-02-18  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -322,8 +322,8 @@ only as attributed framing.
    evidence that they were never used.
 8. **Raw Sysmon telemetry is unavailable.** Section 5.1 rests on a supplied screenshot.
    It cannot be re-queried, filtered, or corroborated against the original log.
-9. **Range-supplied propositions cannot be independently verified.** The exercise
-   environment is permanently closed.
+9. **Range-supplied propositions are not independently verified in this record.** They
+   rest on the exercise's question text, hints and accepted answers.
 
 ## 9. Portfolio Note
 

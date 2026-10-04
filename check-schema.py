@@ -531,6 +531,121 @@ def check_profile(masked, dtype, res, rel, is_overview=False):
             res.N(rel, f"{dtype} profile: no section matching '{label}'")
 
 
+# ---------------------------------------------------------------------------
+# README standard (Case Overview): see docs/SCHEMA.md "README Standard"
+# ---------------------------------------------------------------------------
+CANONICAL_SCOPE = ("This investigation was conducted as a structured CyberRange question set using the "
+                   "artifacts available within the range. The investigation concluded when the final question "
+                   "was answered. Evidence or analysis outside the scope of those questions was not collected "
+                   "and is not treated as missing or pending investigative work.")
+CORE_SECTIONS = ["case contents", "overview", "environment & tools used", "evidence collected", "analysis & findings"]
+QLABEL_RE = re.compile(r"\((Q\d[^()]*)\)\s*$")
+QLABEL_FORM_RE = re.compile(r"^Q\d+(?:(?:, |–)Q\d+)*$")
+ROOT_ROW_RE = re.compile(r"^\|\s*(\d{3})\s*\|\s*\[([^\]]+)\]\([^)]*\)\s*\|[^|]*\|\s*([^|]+?)\s*\|")
+
+
+def qlabel_numbers(label):
+    """'Q1, Q3–Q5' -> [(1, 1), (3, 5)]; None when the form is not canonical."""
+    if not QLABEL_FORM_RE.match(label):
+        return None
+    items = []
+    for part in label.split(", "):
+        a, _, b = part.partition("–")
+        lo = int(a[1:]); hi = int(b[1:]) if b else lo
+        items.append((lo, hi))
+    return items
+
+
+def check_readme_standard(masked, fields, slug, res, rel):
+    title = fields.get("Case Title", "")
+    h1 = next((l for l in masked if l.startswith("# ")), "")
+    want = f"# Investigation Report – Case {slug[:3]}: {title}"
+    if h1.rstrip() != want:
+        res.V(rel, f"README standard: H1 must be {want[:90]!r}")
+    h2 = [norm_heading(l) for l in masked if l.startswith("## ")]
+    pos = []
+    for name in CORE_SECTIONS:
+        if name not in h2:
+            res.V(rel, f"README standard: required section '{name}' is missing")
+        else:
+            pos.append(h2.index(name))
+    if len(pos) == len(CORE_SECTIONS) and pos != sorted(pos):
+        res.V(rel, "README standard: required sections are out of order "
+                   "(Case Contents, Overview, Environment & Tools Used, Evidence Collected, Analysis & Findings)")
+    if not h2 or h2[-1] != "case status":
+        res.V(rel, "README standard: 'Case Status' must be the terminal section")
+    seen = {}
+    for l in masked:
+        if not l.startswith("#"):
+            continue
+        m = QLABEL_RE.search(l)
+        if not m:
+            continue
+        items = qlabel_numbers(m.group(1))
+        if items is None:
+            res.V(rel, f"README standard: question label '({m.group(1)[:40]})' is not in the canonical form "
+                       "(Q1) / (Q1, Q2) / (Q5–Q7)")
+            continue
+        prev = 0
+        for lo, hi in items:
+            if lo <= prev or hi < lo:
+                res.V(rel, f"README standard: question label '({m.group(1)[:40]})' is not strictly ascending")
+                break
+            prev = hi
+        for lo, hi in items:
+            if hi == lo + 1 and f"Q{lo}–Q{hi}" in m.group(1):
+                res.V(rel, f"README standard: '({m.group(1)[:40]})' uses a range for two adjacent questions; write 'Q{lo}, Q{hi}'")
+            for q in range(lo, hi + 1):
+                if q in seen:
+                    res.V(rel, f"README standard: Q{q} is labelled on more than one heading")
+                seen[q] = True
+    a = next((i for i, l in enumerate(masked) if l.startswith("## ") and norm_heading(l) == "case status"), None)
+    if a is not None:
+        for l in masked[a + 1:]:
+            if l.startswith("## "):
+                break
+            if not l.strip():
+                continue
+            m = FIELD_RE.match(l.strip())
+            if not m or m.group(1).strip() != "Status":
+                res.V(rel, f"README standard: 'Case Status' holds only the Status field (found {l.strip()[:50]!r})")
+
+
+def scope_statements(masked):
+    """number of canonical Investigation Scope statements in one document"""
+    n = 0
+    for i, l in enumerate(masked):
+        if l.startswith("## ") and norm_heading(l) == "investigation scope":
+            nxt = next((x.strip() for x in masked[i + 1:] if x.strip()), "")
+            n += 1 if nxt == CANONICAL_SCOPE else 0
+    return n
+
+
+def scope_headings(masked):
+    return sum(1 for l in masked if l.startswith("## ") and norm_heading(l) == "investigation scope")
+
+
+def check_root_index(case_meta, res):
+    """repository-level: root README index rows agree with each case's Case Title and Case Status"""
+    root = ROOT / "README.md"
+    if not root.is_file():
+        return
+    rows = {}
+    for l in root.read_text(encoding="utf-8").split("\n"):
+        m = ROOT_ROW_RE.match(l)
+        if m:
+            rows[m.group(1)] = (m.group(2).strip(), m.group(3).strip())
+    for num, (title, status) in sorted(case_meta.items()):
+        if num not in rows:
+            res.V("README.md", f"README standard: root index has no row for case {num}")
+            continue
+        it, ist = rows[num]
+        if it != title:
+            res.V("README.md", f"README standard: index title for case {num} must equal its Case Title ({title[:50]!r})")
+        if status and ist != status:
+            res.V("README.md", f"README standard: index status for case {num} ({ist!r}) disagrees with its Case Status ({status!r})")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
@@ -542,6 +657,7 @@ def main():
 
     res = Result()
     checked = 0
+    case_meta = {}
 
     for case in sorted(p for p in CASES.iterdir() if p.is_dir()):
         slug = case.name
@@ -589,6 +705,13 @@ def main():
             case_status = ""
 
         check_case_contents(ov_masked, case, res, ov_rel)
+        check_readme_standard(ov_masked, ov_fields, slug, res, ov_rel)
+        case_meta[slug[:3]] = (ov_fields.get("Case Title", ""), case_status)
+        heads = sum(scope_headings(m) for (_, _, m, _) in parsed.values())
+        canon = sum(scope_statements(m) for (_, _, m, _) in parsed.values())
+        if heads != 1 or canon != 1:
+            res.V(ov_rel, f"README standard: the case must state the canonical Investigation Scope exactly once "
+                          f"({heads} heading(s), {canon} canonical statement(s))")
 
         for relp, (tier, fields, masked, meta_end) in parsed.items():
             rel = f"cyber_range_investigations/{slug}/{relp}"
@@ -604,10 +727,19 @@ def main():
                     if val not in STATUSES:
                         res.V(rel, f"body Status '{val[:60]}' (line {idx+1}) is "
                                    f"not in the closed set {sorted(STATUSES)}")
+                    elif case_status and val != case_status:
+                        res.V(rel, f"status authority: Status '{val}' (line {idx+1}) disagrees with the "
+                                   f"case overview's Case Status '{case_status}'")
+                mval = fields.get("Status")
+                if mval is not None and case_status and mval != case_status:
+                    res.V(rel, f"status authority: metadata Status '{mval[:40]}' disagrees with the "
+                               f"case overview's Case Status '{case_status}'")
             if relp == "reports/final-report.md":
                 check_related_documents(masked, parsed, res, rel)
             check_profile(masked, profile_type_for(tier, fields), res, rel,
                           is_overview=(relp == "README.md"))
+
+    check_root_index(case_meta, res)
 
     if checked == 0:
         res.F("cyber_range_investigations/", "no case documents found: nothing was validated")

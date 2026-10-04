@@ -228,5 +228,5 @@ Sysmon records outbound TCP connections to `63[.]176[.]96[.]97` on ports `4444` 
 
 The consolidated timeline, ATT&CK mapping and IOC record are complete and are
 held in the case timeline, the IOC collection and the final report. The
-investigation is closed; no additional range evidence is available and no
-further investigative work is pending.
+investigation concluded when the final question was answered; no further
+investigative work is pending.

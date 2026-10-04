@@ -101,8 +101,8 @@ Recorded as analyst inference at the initial-findings stage, with its evidentiar
 
 ## 9. Checks Not Performed
 
-These checks were not run during the exercise. The environment is permanently closed, so
-their results are not recoverable from the surviving notes:
+These checks were not run during the exercise, so their results are not part of the
+surviving notes:
 
 - `filescan` / `dumpfiles` for `lsass.dmp`
 - recovery of PowerShell command lines or history for PID 5104

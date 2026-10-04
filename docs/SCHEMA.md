@@ -20,9 +20,9 @@ schema.
 
 ## Migration State
 
-Schema validation currently operates in **advisory mode** during the initial
-repository migration. Once all existing investigation documents conform, strict
-mode becomes the required repository gate.
+All investigation documents conform to this schema, and **strict mode** is the
+repository gate: [`verify-audit.sh`](../verify-audit.sh) runs
+`check-schema.py --strict`, which exits non-zero on any violation.
 
 Advisory mode must not be used to exempt newly created documents from the
 schema. New and modified documents are expected to conform on creation.
@@ -32,8 +32,8 @@ python3 check-schema.py            # advisory: reports warnings, exits 0
 python3 check-schema.py --strict   # gate: exits non-zero on any violation
 ```
 
-Advisory mode exits `0` even with outstanding warnings, so the repository gate
-stays green during migration while the remaining debt is reported on every run.
+Advisory mode exits `0` even with outstanding warnings; it remains available for
+reporting, but it is not the gate.
 
 **Fatal in both modes** — the validator cannot proceed reliably:
 
@@ -54,19 +54,18 @@ stays green during migration while the remaining debt is reported on every run.
 - non-canonical redaction token
 - prohibited pending-work heading or placeholder on a `Complete` case
 - missing required navigation block or footer
+- a README Standard rule, RS-1 to RS-6 (section 8)
 
 **Advisory-only notices** — reported in both modes, never affecting exit
 status:
 
 - document profile deviations
 
-When migration completes, selected profile rules may be promoted to schema
-violations deliberately. Until then `--strict` stays focused on objectively
-enforceable schema debt rather than document-shape recommendations.
+The README Standard (section 8) is the set of profile rules promoted to schema
+violations; other profile deviations remain advisory notices.
 
-Advisory validation is invoked by [`verify-audit.sh`](../verify-audit.sh),
-so schema drift is
-visible on every run of the repository gate. Mechanical conformance
+Strict validation is invoked by [`verify-audit.sh`](../verify-audit.sh),
+so schema drift fails every run of the repository gate. Mechanical conformance
 corrections should remain separate from evidence-reconciliation corrections
 whenever practical, so that each diff answers a single question.
 
@@ -239,8 +238,8 @@ example a `reports/` directory whose final report is not yet written —
 
 ### Repository-level documents
 
-The root README, this schema, CONTRIBUTING, and the investigation report
-template are repository-level documents and are not subject to case metadata
+The root README, this schema and the investigation report template are
+repository-level documents and are not subject to case metadata
 tiers.
 
 ---
@@ -264,7 +263,6 @@ in the metadata block:
 ## 9. Case Status
 
 **Status:** Complete
-**Confidence Level:** High
 ```
 
 Closed set for `Status`: `Complete`, `In Progress`.
@@ -277,6 +275,19 @@ Closed set for `Status`: `Complete`, `In Progress`.
 Status describes the state of this repository's documentation, not a formal
 closure process within the range platform. A findings statement must never
 occupy the status field.
+
+Status authority:
+
+- The root README investigation index is the repository-level record of each
+  case's current state.
+- Each case overview's terminal `Case Status` is the case-level authority; the
+  index and the case overview must agree (RS-5).
+- An explicit `Status` field in any other document of the case, in its
+  metadata or its body, must hold the same value as the case overview's
+  `Case Status`.
+- Headings such as `Current Status`, `Investigation Status`,
+  `Investigation Progress` and `Register Status` are document-local narrative or
+  artifact-state summaries. They are not state authorities.
 
 ### Time Standard
 
@@ -321,9 +332,11 @@ silently stripped by GitHub's sanitizer.
 
 `<redacted>`, `<sensitive>`, `<not computed>` and similar variants are retired.
 
-Recovered credential material is masked. Password hashes are truncated and
-plaintext passwords are redacted. Where password *characteristics* are
-analytically relevant they are described rather than reproduced.
+For the current tree and future publication, no complete credential value and
+no intentional literal fragment of one is published: credential values are
+replaced with `` `<REDACTED>` ``. Non-secret properties of a credential, such as
+its length, composition, recovery method or analytical significance, may be
+described.
 
 ---
 
@@ -418,7 +431,7 @@ advisory during migration.
 
 | Document Type | Expected sections |
 |---|---|
-| `Case Overview` | `Case Contents`; numbered body sections; terminal `Case Status` |
+| `Case Overview` | `Case Contents`; numbered body sections; terminal `Case Status` (the README Standard below) |
 | `Final Report` | Executive summary; scope and evidence; findings; limitations; `Related Documents` |
 | `Timeline` | Evidence basis or overview; timestamped observations; established events without recovered timestamps (where applicable); limitations |
 | `Findings Summary` | Per-finding sections carrying evidence and conclusion; consolidated assessment |
@@ -430,6 +443,43 @@ A case with no recoverable timestamps still uses the Timeline profile, with its
 limitations section carrying the explanation. A case with no observed
 indicators still uses the IOC Collection profile, with only the sections its
 evidence supports.
+
+### README Standard (Case Overview)
+
+Every case overview (`README.md`) follows one profile. Rules RS-1 to RS-6 are
+enforced by the validator as violations.
+
+- **RS-1 Title.** The H1 is `# Investigation Report – Case NNN: <Case Title>`,
+  where `NNN` is the case number and `<Case Title>` is the `Case Title` field
+  verbatim.
+- **RS-2 Sections.** These sections appear in this order: `Case Contents`,
+  `Overview`, `Environment & Tools Used`, `Evidence Collected`,
+  `Analysis & Findings`. Conditional sections follow `Analysis & Findings` where
+  the case has content for them, for example `Timeline (UTC)`,
+  `Indicators of Compromise`, `MITRE ATT&CK Alignment`, `Limitations`,
+  `Evidence Boundary` and `Reports`. `Case Status` is the terminal section.
+- **RS-3 Question labels.** A heading whose content states the recorded answer
+  to questions from the case's structured question set ends with a label:
+  `(Q1)`, `(Q1, Q2)` or `(Q5–Q7)`. Ranges use an en dash and cover three or more
+  questions; labels ascend; no question is labelled on more than one heading.
+  A question whose recorded answer is a credential carries a label only where
+  the heading's content holds the canonical `<REDACTED>` token mechanically
+  anchored to a non-secret identifier or property from that recorded answer,
+  such as the cookie or account name; without that anchor it carries no label.
+  A question with no answer recorded in text carries no label. The validator
+  checks the label form; the trace from a label to the question record is
+  verified during audit.
+- **RS-4 Case Status.** The `Case Status` section holds only the `Status`
+  field. Confidence ratings and other fields do not appear there; findings
+  carry their own provenance labels (section 6).
+- **RS-5 Root index.** Each row of the root `README.md` index shows the case's
+  `Case Title` verbatim as the investigation title, and the same value as the
+  case's `Status`.
+- **RS-6 Investigation Scope.** Each case states the canonical Investigation
+  Scope exactly once, under a `## Investigation Scope` heading, normally in its
+  Evidence Inventory document:
+
+> This investigation was conducted as a structured CyberRange question set using the artifacts available within the range. The investigation concluded when the final question was answered. Evidence or analysis outside the scope of those questions was not collected and is not treated as missing or pending investigative work.
 
 ## 9. Navigation
 
@@ -460,6 +510,8 @@ evidence supports.
 - Required `Case Contents` block in the Case Overview
 - Required related-document footer where specified
 - Document profile conformance (advisory)
+- README Standard rules RS-1 to RS-6 for each case overview and the root index (violations)
+- Status authority: explicit `Status` fields in other case documents agree with the case overview (violations)
 
 Structural checks ignore content inside fenced code blocks. Fenced examples
 must not be interpreted as document headings, metadata fields, navigation

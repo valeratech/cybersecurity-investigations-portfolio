@@ -1,10 +1,10 @@
-# Investigation Report
+# Investigation Report – Case 003: HR Webshell → AD Enum → LSASS Dump → Tunnel Pivot → SMB Enumeration
 
 **Document Type:** Case Overview  
 **Case Title:** HR Webshell → AD Enum → LSASS Dump → Tunnel Pivot → SMB Enumeration  
 **Case ID:** 003-hr-webshell-ad-enum-lsass-dump-tunnel-smb-exfil  
 **Documentation Started:** 2026-01-08  
-**Documentation Last Updated:** 2026-01-18  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -107,23 +107,69 @@ Detailed evidence handling, integrity notes, and platform constraints are docume
 
 ## 4. Analysis & Findings
 
-### Confirmed Findings
-- **Initial attacker IP:** `3[.]68[.]76[.]39`
-- **Reconnaissance scanning tool:** `nmap`
-- **Uploaded webshell:** `mycv.aspx`
-- **Webshell authentication cookie:** `shell_pass=<REDACTED>`
-- **First command via webshell (range-reported):** `ipconfig /all` — not evidenced by the surviving notes
-- **AD enumeration tool (in-memory):** `PowerView.ps1`
-- **AD reconnaissance protocol (range-reported):** `LDAP` — consistent with PowerView's behaviour; no LDAP traffic is preserved in the notes
-- **Targeted file server:** `FILESERVER01[.]ad[.]compliantsecure[.]store`
-- **LSASS dump technique:** `rundll32.exe` with `comsvcs.dll`
-- **LSASS dump download:** `2025-05-20 18:48Z`
-- **Malicious payload URL:** `hxxp://52[.]59[.]195[.]223/agent.exe`
-- **Payload identification:** Ligolo-NG (VirusTotal enrichment)
-- **Tunnel-related connection initiated:** `2025-05-20 19:07:43Z`
-- **Authenticated SMB access (Michael):** `2025-05-20 19:14Z`
-- **Sensitive directories discovered:** `Documents`, `Finance`, `HR`, `IT`, `Programs`
-- **First PDF observed in the share listing:** `company_policy_manual.pdf`
+### 4.1 Initial Attacker IP (Q1)
+
+`3[.]68[.]76[.]39`
+
+### 4.2 Reconnaissance Scanning Tool (Q2)
+
+`nmap`
+
+### 4.3 Uploaded Webshell (Q3)
+
+`mycv.aspx`
+
+### 4.4 Webshell Authentication Cookie (Q4)
+
+`shell_pass=<REDACTED>`
+
+### 4.5 First Command via Webshell (Q5)
+
+Range-reported: `ipconfig /all` — not evidenced by the surviving notes
+
+### 4.6 AD Enumeration Tool (Q6)
+
+In-memory: `PowerView.ps1`
+
+### 4.7 AD Reconnaissance Protocol (Q7)
+
+Range-reported: `LDAP` — consistent with PowerView's behaviour; no LDAP traffic is preserved in the notes
+
+### 4.8 Targeted File Server (Q8)
+
+`FILESERVER01[.]ad[.]compliantsecure[.]store`
+
+### 4.9 LSASS Dump Technique (Q9)
+
+`rundll32.exe` with `comsvcs.dll`
+
+### 4.10 LSASS Dump Download (Q10)
+
+`2025-05-20 18:48Z`
+
+### 4.11 Malicious Payload URL (Q12)
+
+`hxxp://52[.]59[.]195[.]223/agent.exe`
+
+### 4.12 Payload Identification (Q13)
+
+Ligolo-NG (VirusTotal enrichment)
+
+### 4.13 Tunnel-Related Connection Initiated (Q14)
+
+`2025-05-20 19:07:43Z`
+
+### 4.14 Authenticated SMB Access (Michael) (Q15)
+
+`2025-05-20 19:14Z`
+
+### 4.15 Sensitive Directories Discovered (Q16)
+
+`Documents`, `Finance`, `HR`, `IT`, `Programs`
+
+### 4.16 First PDF Observed in the Share Listing (Q17)
+
+`company_policy_manual.pdf`
 
 ## 5. Timeline (UTC)
 
@@ -156,5 +202,3 @@ Detailed evidence handling, integrity notes, and platform constraints are docume
 ## 7. Case Status
 
 **Status:** Complete
-
-**End of Investigation README**

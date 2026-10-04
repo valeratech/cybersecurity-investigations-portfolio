@@ -40,8 +40,8 @@ The timestamps above represent retained observations, not necessarily first
 occurrence. The Cobalt Strike Beacon and SMB2 records are samples drawn from
 repeated activity. The retained notes contain conflicting aggregate alert counts
 with an exact 2x relationship, indicating a query or result-counting artifact.
-The original environment and query execution are unavailable, so neither
-aggregate count is used as an authoritative case metric or to establish first
+Neither
+aggregate count is therefore used as an authoritative case metric or to establish first
 occurrence or event sequence. The SMB2 lateral-movement signature was also
 observed more than once.
 
@@ -52,8 +52,7 @@ have existed.
 Exact timestamps for payload execution, the Defender modification, the `wwwroot`
 SMB access, and the final RDP session were not retained during analysis. Raw
 PCAP was examined in situ within the CyberDefenders CyberRange and was not
-exportable. The range environment is no longer accessible, so these timestamps
-cannot be recovered; the analyst notes are the sole surviving record.
+exportable, and these timestamps are not recorded in the analyst notes.
 
 The VirusTotal detection timestamp for `Urgent Support.iso` (2023-02-20 19:06)
 is post-analysis enrichment recorded three days after the observed activity. It

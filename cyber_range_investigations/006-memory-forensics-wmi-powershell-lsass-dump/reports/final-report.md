@@ -4,7 +4,7 @@
 **Case Title:** WmiPrvSE-Spawned PowerShell and a Masqueraded LSASS Dump Invocation  
 **Case ID:** 006-memory-forensics-wmi-powershell-lsass-dump  
 **Documentation Started:** 2026-02-24  
-**Documentation Last Updated:** 2026-09-21  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -158,8 +158,8 @@ intrusion; the surviving record supports each observation separately, not the ch
    of 13:23–13:28 for the dump is not supported by any recorded value and is not used.
 7. **Scope not examined.** Persistence, lateral movement, exfiltration and interactive
    operation were not examined. Absence from this record is not evidence of absence.
-8. **Range-supplied propositions cannot be independently verified.** The exercise
-   environment is permanently closed.
+8. **Range-supplied propositions are not independently verified in this record.** They
+   rest on the exercise's question text, hints and accepted answers.
 
 ## Related Documents
 

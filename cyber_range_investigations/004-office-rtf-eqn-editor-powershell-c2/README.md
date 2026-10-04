@@ -1,10 +1,10 @@
-# Investigation Report
+# Investigation Report – Case 004: Office RTF (Equation Editor) → PowerShell Persistence → C2
 
 **Document Type:** Case Overview  
 **Case Title:** Office RTF (Equation Editor) → PowerShell Persistence → C2  
 **Case ID:** 004-office-rtf-eqn-editor-powershell-c2  
 **Documentation Started:** 2026-01-25  
-**Documentation Last Updated:** 2026-09-03  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -83,21 +83,23 @@ AlphaFinance Group detected suspicious activity after a finance employee accesse
 
 ## 4. Analysis & Findings
 
-### 4.1 Initial Indicators
+### 4.1 Phishing Portal Accessed (Defanged) (Q1)
 
-#### Phishing portal accessed (DEFANGED)
 - URL: `hxxp[://]supportmlcrosoft[.]zapto[.]org[ / ]`
 - Access time: `2025-05-23 10:52:59 UTC`
 
-#### Malicious document downloaded
+### 4.2 Malicious Document Downloaded (Q2, Q3)
+
 - File: `Financial_Report.rtf`
 - Download time: `2025-05-23 10:53:22 UTC`
 
-#### Zone.Identifier (Mark-of-the-Web) confirms internet origin (DEFANGED)
+### 4.3 Zone.Identifier (Mark-of-the-Web) Confirms Internet Origin (Defanged)
+
 - Referrer (defanged): `hxxp[://]supportmlcrosoft[.]zapto[.]org[ / ]`
 - Host (defanged): `hxxp[://]supportmlcrosoft[.]zapto[.]org[ / ]...Financial_Report[.]rtf`
 
-### 4.2 Timeline Reconstruction (UTC)
+### 4.4 Timeline Reconstruction (UTC) (Q11)
+
 - `2025-05-23 10:52:59` — User visited phishing portal (defanged URL above)
 - `2025-05-23 10:53:22` — `Financial_Report.rtf` downloaded to `C:\Users\harrisr\Downloads\`
 - `2025-05-23 10:53:22` — Zone.Identifier indicates internet origin and referrer URL
@@ -111,24 +113,38 @@ AlphaFinance Group detected suspicious activity after a finance employee accesse
 - `2025-05-23 11:17:50` — Run key persistence created (Sysmon EID 13)
 - `2025-05-23 11:17:51` — Startup persistence created: `WindowsUpdate.lnk` (Sysmon EID 11)
 
-### 4.3 Host-Based Analysis
+### 4.5 User Accounts Present (Q4)
 
-#### User Accounts Present
 - `Administrator`
 - `harrisr`
 - `IT_Helpdesk`
 
-#### Exploited Software
+### 4.6 Client-Side Applications (Q5)
+
+**Applications of Interest:**
+- Microsoft Office
+- Google Chrome (installed but not implicated)
+
+Source: [Investigation Log](case-notes/investigation-log.md).
+
+### 4.7 Exploited Software (Q6, Q7)
+
 - Product: Microsoft Office
 - Version: `15.0.4420.1017` (observed — SOFTWARE hive)
 - Exploit attribution: Word → Equation Editor (`EQNEDT32.EXE`), `CVE-2017-11882` — range-reported; the completed Q/A record contains no `WINWORD.EXE` or `EQNEDT32.EXE` process record establishing that sequence independently
 
-#### Script Creation and Execution (Defanged)
+### 4.8 Script Creation (Defanged) (Q8)
+
 - Script created:
   - `C:\Users\harrisr\AppData\Local\Temp\msupdate.ps1`
   - Created: `2025-05-23 11:15:43 UTC` (MFT)
+
+### 4.9 Range-Characterized Process Spoofing (Q9)
+
 - Range-characterized process spoofing:
   - Range-recorded spoofed-process PID: `13852`, which also appears in the surviving Sysmon record as the parent PID of the `cmd.exe` process
+
+### 4.10 Encoded Persistence Command Decoded (Defanged) (Q10)
 
 **Encoded persistence command decoded (DEFANGED / non-executable representation):**
 ```
@@ -141,15 +157,20 @@ St art-Proce ss "<TEMP>\<fileName>"
 
 Note: command keywords are deliberately broken to prevent copy/paste execution or AV triggers.
 
-**Persistence Mechanisms**
+### 4.11 Registry Run Key Persistence (Q12)
+
 - Registry Run Key
 - Path: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`
 - Value name: Microsoft Update Assistant
+
+### 4.12 Startup Folder Persistence (Q13)
+
 - Startup Folder
 - File: `WindowsUpdate.lnk`
 - Path: `C:\Users\harrisr\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\WindowsUpdate.lnk`
 
-### 4.4 Network Analysis (Defanged)
+### 4.13 Network Analysis (Defanged) (Q14, Q15)
+
 External host (C2):
 `63[.]176[.]96[.]97`
 

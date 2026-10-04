@@ -4,7 +4,7 @@
 **Case Title:** TeamCity APT Ransomware – Lateral Movement & Data Exfiltration  
 **Case ID:** 010-teamcity-apt-ransomware-lateral-movement  
 **Documentation Started:** 2026-04-16  
-**Documentation Last Updated:** 2026-09-28  
+**Documentation Last Updated:** 2026-10-04  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  

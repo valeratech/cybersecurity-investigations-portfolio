@@ -1,10 +1,10 @@
-# Investigation Report
+# Investigation Report – Case 007: Memory EVTX Extraction, RDP Intrusion, WMIC Lateral Movement, Recovered LSASS Dump Command
 
 **Document Type:** Case Overview  
 **Case Title:** Memory EVTX Extraction, RDP Intrusion, WMIC Lateral Movement, Recovered LSASS Dump Command  
 **Case ID:** 007-memory-evtx-extraction-rdp-wmic-lsass-dump  
 **Documentation Started:** 2026-02-26  
-**Documentation Last Updated:** 2026-09-22  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** CyberDefenders CyberRange  
@@ -116,7 +116,7 @@ and correlation of the resulting event records.
 
 ## 4. Analysis & Findings
 
-### 4.1 Recorded Image Timestamp
+### 4.1 Recorded Image Timestamp (Q1)
 
 Observed: Volatility `imageinfo` reports `Image date and time : 2025-05-27 09:30:20 UTC+0000`
 and a local value of `2025-05-27 02:30:20 -0700`.
@@ -127,7 +127,7 @@ The value is the timestamp the image records for itself. It is not an independen
 documented acquisition or chain-of-custody event, and it does not establish that all
 attacker activity ended at that moment.
 
-### 4.2 RDP Ingress
+### 4.2 RDP Ingress (Q2)
 
 Observed: an RDP-CoreTS event (`Event ID 131`, `2025-05-27 09:21:40`) records
 `RDP server accepted a new TCP connection` with client `192[.]168[.]19[.]159:64984`
@@ -138,7 +138,7 @@ Range-accepted: the internal source address is `192[.]168[.]19[.]159`.
 The event records an accepted TCP connection. Successful interactive authentication is
 range-supplied by the wording of the questions and is not established by this event.
 
-### 4.3 RDP Port Values — Conflicting Sources Preserved
+### 4.3 RDP Port Values — Conflicting Sources Preserved (Q3)
 
 Two source values exist and are not reconciled here:
 
@@ -162,7 +162,7 @@ under `C:\Users\Default\AppData\Local\Temp\N1\`.
 Not established: whether the second set was copied, moved or separately written. Only
 creation events survive.
 
-### 4.5 Renamed Discovery Tool
+### 4.5 Renamed Discovery Tool (Q4)
 
 Range-accepted: `SB.exe` corresponds to `Seatbelt.exe`.
 
@@ -185,7 +185,7 @@ execution.
 The analyst prose in the notes renders the name as `Firefox Update`; the payload value is
 `FireFox Update` and is used here.
 
-### 4.7 Credential-Dumping Command
+### 4.7 Credential-Dumping Command (Q5, Q6)
 
 Range-accepted and observed in the memory strings output:
 
@@ -199,7 +199,7 @@ Not established: that the command executed, that a dump file was produced, or th
 credential material was obtained. `mm.tmp` is the output path named inside the command
 string, not an independently observed file.
 
-### 4.8 Lateral Movement
+### 4.8 Lateral Movement (Q7)
 
 Range-accepted and observed in the memory strings output:
 
@@ -215,7 +215,7 @@ Not established: which WMI operation was requested. The recovered string carries
 connection switches only, with no verb, alias or class, so neither remote enumeration nor
 remote execution is demonstrated by it.
 
-### 4.9 Account Context
+### 4.9 Account Context (Q8)
 
 Observed: the event payload records `SubjectUserSid`
 `S-1-5-21-2346552008-2584940806-3566241850-500` with `SubjectUserName: Administrator`

@@ -4,7 +4,7 @@
 **Case Title:** OSK Hijack Persistence and Cerber Botnet Activity  
 **Case ID:** 009-osk-hijack-cerber-botnet  
 **Documentation Started:** 2026-04-16  
-**Documentation Last Updated:** 2026-09-26  
+**Documentation Last Updated:** 2026-10-03  
 **Author:** Ryan Valera  
 **Time Standard:** UTC  
 **Source Platform:** Security Blue Team CyberRange  
