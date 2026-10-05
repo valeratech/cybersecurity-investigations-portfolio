@@ -427,7 +427,7 @@ detection opportunities, blue-team takeaways — is listed under
 Minimum heading expectations per document type. Profiles describe structure,
 not content: a section is included when the case has something to put in it,
 and omitted rather than filled with placeholder text. Profile deviations are
-advisory during migration.
+reported as advisory notices; they do not fail the strict gate.
 
 | Document Type | Expected sections |
 |---|---|
@@ -523,6 +523,9 @@ It does **not** validate semantic truth. It cannot determine whether an IP is
 malicious, a timeline claim is supported, an ATT&CK mapping is correct, "C2" is
 justified, or an observed event proves execution. Those remain manual
 evidence-reconciliation tasks.
+
+The publication-safety and hygiene checks are likewise finite pattern
+classifiers: they cannot guarantee that every sensitive value is detected.
 
 Broad natural-language detection is deliberately avoided; only the exact
 headings and placeholders listed in section 7 are hard failures. Wider phrasing
