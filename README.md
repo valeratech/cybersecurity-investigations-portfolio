@@ -11,7 +11,7 @@ All investigations follow a consistent methodology, typically including:
 
 - Case objectives and scenario background  
 - Evidence collection and structured forensic analysis  
-- Detection logic and log analysis (**Splunk SPL, KQL, Sigma, Zeek, Suricata**)  
+- Detection logic and log analysis (**Splunk SPL, KQL, Zeek, Suricata**; Sigma rule concepts and logic outlines)  
 - Timeline reconstruction, IOCs, and attacker TTP mapping  
 - Final findings and remediation recommendations  
 
